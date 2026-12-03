@@ -1,6 +1,6 @@
 ---
 name: wiki-audit
-description: Use when the wiki may have drifted from the code - after a refactor, a rename, a batch of changes, or when asked to audit, prune or slim the docs. Reports a short plain-language summary of prose that is no longer TRUE, data that should be generated, and text that has outlived its usefulness. Each finding is routed to either a wiki edit or a new task card, and only what the human accepts is applied. Never commits.
+description: Use when the wiki may have drifted from the code - after a refactor, a rename, a batch of changes, or when asked to audit, prune or slim the docs. Reports a short plain-language summary of prose that is no longer TRUE, data that should be generated, and text that has outlived its usefulness. Each finding is routed to either a wiki edit or a new workshop to-do, and only what the human accepts is applied. Never commits.
 ---
 
 # Wiki audit
@@ -57,7 +57,7 @@ and a finding that fits none of them is not a finding:
 
 - **`[wiki]`** — the prose is wrong. Fixable here, now, by editing the page.
 - **`[task]`** — the fix is in code, the generator or the build. It becomes a
-  card in `docs/planning/tasks/`. It is *not* a doc edit and must never be
+  to-do in the workshop project `Dyestopia`. It is *not* a doc edit and must never be
   applied as one.
 - **drop it** — true but inconsequential. Say nothing. A short list that is all
   signal beats a long one that is honest about trivia.
@@ -113,33 +113,26 @@ one goes to the destination it was routed to in Phase 2 — never the other.
 2. Run `npm run wiki` to regenerate blocks and re-pin.
 3. Run `npm run wiki:check`. It must pass. If it does not, report and stop.
 
-**For a `[task]` finding**, write a card in `docs/planning/tasks/` — do not fix
-the code, and do not edit the doc to describe the bug:
+**For a `[task]` finding**, add a to-do to the workshop project `Dyestopia`
+(`workshop` MCP, rules in the `workshop` skill) — do not fix the code, and do not
+edit the doc to describe the bug:
 
-1. Take the next free `T-` id and name the file `T-0NN-short-slug.md`.
-2. Frontmatter: `id`, `type: task`, `title`, `status: Todo`, `ordinal`, and
-   `labels`. Give it the ordinal of the lane's last card plus 100 — an audit
-   finding starts at the back of the queue unless the human says otherwise.
-3. Body: a `## Description` explaining what is wrong and how it was found, then
-   `## Acceptance criteria` with numbered checkboxes between `<!-- AC:BEGIN -->`
-   and `<!-- AC:END -->`. This is where the evidence from Phase 1 goes — file
-   paths and the failing case belong in the card, where whoever picks it up
-   needs them.
-4. **Keep the card the size of the cards already there** — around 25 lines, and
-   never more than the largest existing card. Check before writing:
-   `wc -c docs/planning/tasks/T-*.md | sort -rn | head -3`.
-
-   You will have just finished a deep verification pass, and the temptation is
-   to pour the working notes in. Resist it. What earns its place is the
-   diagnosis: what is broken, and enough of why that nobody has to rediscover
-   it. What does not is a comparison of possible fixes, a worked example, or
-   your recommendation — naming the options in one sentence is enough, and
-   whoever works the card will know more than you do by then. An audit-filed
-   card that dwarfs its neighbours is a bug in this skill, not thoroughness.
-5. **Check the Todo lane first.** It caps at 15. If filing would overflow it,
-   say so and ask what to defer rather than filing anyway — `wiki:check` will
-   fail the build otherwise.
-6. Run `npm run wiki` to regenerate the record indexes.
+1. `add_todos` with a one-sentence title and labels; it goes to the end of the
+   project — an audit finding starts at the back of the queue unless the human
+   says otherwise.
+2. Attach `card.md` to it: a `## Description` explaining what is wrong and how
+   it was found, then `## Acceptance criteria` with numbered checkboxes. This is
+   where the evidence from Phase 1 goes — file paths and the failing case belong
+   there, where whoever picks it up needs them.
+3. **Keep `card.md` around 25 lines.** You will have just finished a deep
+   verification pass, and the temptation is to pour the working notes in. Resist
+   it. What earns its place is the diagnosis: what is broken, and enough of why
+   that nobody has to rediscover it. What does not is a comparison of possible
+   fixes, a worked example, or your recommendation — naming the options in one
+   sentence is enough, and whoever works the to-do will know more than you do by
+   then.
+4. Never write a card into `docs/planning/tasks/` — that is the archive of the
+   old board.
 
 **Then, for both:** show `git diff --stat`, summarise what changed in one line
 per file, and **stop. Do not commit, and do not offer to.** The diff is the

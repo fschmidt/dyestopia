@@ -49,9 +49,11 @@ Full rules in `docs/wiki/tech/conventions.md` — read it before changing docs.
 Prose that is not a description of the code has two homes, neither of them the
 wiki and neither of them a lane. Full reasoning in `D-001`.
 
-- **`docs/concepts/`** (`C-0xx`) — a design worked out before it is built. Living
+- **Concepts** (`C-0xx`) — a design worked out before it is built. Living
   until the code lands, then marked Implemented. The wiki takes over describing
-  what the game does; the concept remains the record of why.
+  what the game does; the concept remains the record of why. Since 2026-12-03
+  they are attachments of the workshop project `Dyestopia` (`workshop` skill);
+  `docs/concepts/` keeps the earlier copies so existing citations resolve.
 - **`docs/decisions/`** (`D-0xx`) — one choice each, ADR-style. **Immutable once
   accepted**: supersede, never edit.
 - The order is research card → concept → decisions and implementation cards →
@@ -61,12 +63,9 @@ wiki and neither of them a lane. Full reasoning in `D-001`.
 
 ## Editing tasks
 
-Cards live in `docs/planning/tasks/`, one Markdown file each. Tasks use a
-`T-nnn` id, `type: task`, one of the statuses Todo, In Progress, In Review,
-Done or Deferred, and a numeric `ordinal`. Ideas use an `I-nnn` id,
-`type: idea`, no status and a numeric `ordinal`. Every card needs a title, its
-filename must start with its id, ids are never reused, and Todo holds at most 15
-tasks. `npm run wiki:check` enforces the protocol.
+Tasks, ideas and concepts live in the workshop project `Dyestopia`, through the
+`workshop` MCP; the `workshop` skill has the rules. `docs/planning/tasks/` is an
+archive since 2026-12-03 — read it for history, never add or move a card there.
 
 ## Conventions
 
